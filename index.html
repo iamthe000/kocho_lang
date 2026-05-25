@@ -2,364 +2,470 @@
 <html lang="ja">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>校長翻訳</title>
-    <!-- Google Material Icons -->
-    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>翻訳 (校長語)</title>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" />
     <style>
         :root {
-            --bg-color: #f8f9fa;
-            --surface-color: #ffffff;
-            --text-primary: #1f1f1f;
-            --text-secondary: #5f6368;
-            --border-color: #dadce0;
-            --blue-primary: #1a73e8;
-            --blue-bg: #e8f0fe;
-            --hover-bg: #f1f3f4;
-            --radius-large: 24px;
-            --radius-medium: 8px;
+            --bg-color: #ffffff;
+            --text-main: #1f1f1f;
+            --text-blue: #0b57d0;
+            --text-gray: #444746;
+            --text-light-gray: #747775;
+            --border-color: #e0e0e0;
+            --pill-active-bg: #d3e3fd;
+            --pill-active-text: #041e49;
+            --btn-blue-bg: #0b57d0;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Google Sans', 'Roboto', 'Helvetica Neue', 'Hiragino Kaku Gothic ProN', sans-serif;
+            -webkit-tap-highlight-color: transparent;
         }
 
         body {
-            font-family: 'Google Sans', 'Roboto', 'Helvetica Neue', Arial, sans-serif;
             background-color: var(--bg-color);
-            color: var(--text-primary);
-            margin: 0;
-            padding: 0;
-            display: flex;
-            flex-direction: column;
-            min-height: 100vh;
-        }
-
-        header {
-            display: flex;
-            align-items: center;
-            padding: 12px 24px;
-            background-color: var(--surface-color);
-            border-bottom: 1px solid var(--border-color);
-        }
-
-        .header-logo {
-            display: flex;
-            align-items: center;
-            font-size: 22px;
-            color: var(--text-secondary);
-        }
-
-        .header-logo span.material-symbols-outlined {
-            color: var(--text-secondary);
-            font-size: 28px;
-            margin-right: 8px;
-        }
-
-        .header-logo strong {
-            color: var(--text-primary);
-            font-weight: 500;
-            margin-left: 4px;
-        }
-
-        main {
-            flex: 1;
-            padding: 24px;
+            color: var(--text-main);
             display: flex;
             justify-content: center;
         }
 
-        .translate-container {
+        /* モバイルサイズのコンテナ (PCで見てもスマホっぽくするため) */
+        .app-container {
             width: 100%;
-            max-width: 1200px;
-            background: var(--surface-color);
-            border-radius: var(--radius-large);
-            box-shadow: 0 1px 3px rgba(0,0,0,0.12), 0 1px 2px rgba(0,0,0,0.24);
-            overflow: hidden;
+            max-width: 600px;
+            min-height: 100vh;
             display: flex;
             flex-direction: column;
+            background: #fff;
         }
 
-        .language-bar {
+        /* ----- Header ----- */
+        header {
             display: flex;
             align-items: center;
-            padding: 8px 16px;
-            border-bottom: 1px solid var(--border-color);
-            background-color: var(--surface-color);
+            justify-content: space-between;
+            padding: 12px 16px;
         }
 
-        .lang-tab {
-            padding: 12px 24px;
-            font-size: 14px;
-            font-weight: 500;
-            color: var(--blue-primary);
-            border-bottom: 3px solid var(--blue-primary);
-            cursor: default;
-        }
-
-        .lang-tab.target {
-            margin-left: auto;
-        }
-
-        .swap-icon {
-            color: var(--text-secondary);
-            margin: 0 16px;
-            padding: 8px;
-            border-radius: 50%;
-            cursor: pointer;
-            user-select: none;
-        }
-
-        .swap-icon:hover {
-            background-color: var(--hover-bg);
-        }
-
-        .text-areas {
+        .header-left, .header-right {
             display: flex;
-            min-height: 250px;
+            align-items: center;
+            gap: 16px;
         }
 
-        .input-area, .output-area {
-            flex: 1;
-            padding: 24px;
-            display: flex;
-            flex-direction: column;
-            position: relative;
-        }
-
-        .input-area {
-            border-right: 1px solid var(--border-color);
-        }
-
-        .output-area {
-            background-color: var(--bg-color);
-        }
-
-        textarea {
-            width: 100%;
-            flex: 1;
-            border: none;
-            resize: none;
-            font-size: 24px;
-            line-height: 1.4;
-            color: var(--text-primary);
-            background: transparent;
-            font-family: inherit;
-        }
-
-        textarea:focus {
-            outline: none;
-        }
-
-        textarea::placeholder {
-            color: var(--text-secondary);
-        }
-
-        .translated-text {
-            font-size: 24px;
-            line-height: 1.4;
-            color: var(--text-primary);
-            white-space: pre-wrap;
-            word-break: break-all;
-            flex: 1;
-        }
-
-        .empty-placeholder {
-            color: var(--text-secondary);
-            font-size: 24px;
-        }
-
-        .action-footer {
-            display: flex;
-            justify-content: flex-end;
-            padding-top: 16px;
-            gap: 8px;
+        .header-left .title {
+            font-size: 22px;
+            font-weight: 400;
+            margin-left: 4px;
         }
 
         .icon-btn {
             background: none;
             border: none;
-            color: var(--text-secondary);
-            padding: 8px;
-            border-radius: 50%;
-            cursor: pointer;
+            color: var(--text-gray);
             display: flex;
             align-items: center;
             justify-content: center;
-            transition: background-color 0.2s;
+            cursor: pointer;
         }
 
-        .icon-btn:hover {
-            background-color: var(--hover-bg);
+        .login-btn {
+            background-color: var(--btn-blue-bg);
+            color: white;
+            border: none;
+            padding: 10px 24px;
+            border-radius: 100px;
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
         }
 
-        .icon-btn.active {
-            color: var(--blue-primary);
-            background-color: var(--blue-bg);
+        /* ----- Tabs ----- */
+        .tabs {
+            display: flex;
+            gap: 8px;
+            padding: 8px 16px;
+            overflow-x: auto;
+            scrollbar-width: none;
+        }
+        .tabs::-webkit-scrollbar { display: none; }
+
+        .tab {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 16px;
+            border: 1px solid var(--border-color);
+            border-radius: 100px;
+            background: transparent;
+            color: var(--text-gray);
+            font-size: 14px;
+            font-weight: 500;
+            white-space: nowrap;
+            cursor: pointer;
         }
 
-        .tooltip {
+        .tab.active {
+            background-color: var(--pill-active-bg);
+            color: var(--pill-active-text);
+            border-color: transparent;
+        }
+
+        .tab .material-symbols-outlined {
+            font-size: 18px;
+        }
+
+        /* ----- Language Bar ----- */
+        .lang-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 12px 24px;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .lang-name {
+            color: var(--text-blue);
+            font-size: 14px;
+            font-weight: 500;
+            flex: 1;
+            text-align: center;
+        }
+
+        .lang-swap {
+            color: var(--text-light-gray);
+            font-size: 20px;
+            padding: 0 16px;
+        }
+
+        /* ----- Input Area ----- */
+        .input-area {
+            padding: 24px 16px 12px 16px;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+        }
+
+        textarea {
+            width: 100%;
+            border: none;
+            resize: none;
+            font-size: 28px;
+            line-height: 1.4;
+            color: var(--text-main);
+            background: transparent;
+            outline: none;
+            min-height: 50px;
+            overflow: hidden;
+        }
+
+        textarea::placeholder {
+            color: #c4c7c5;
+        }
+
+        .input-toolbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 16px;
+        }
+
+        .input-toolbar .material-symbols-outlined {
+            color: var(--text-gray);
+            font-size: 24px;
+        }
+
+        .clear-btn {
             position: absolute;
-            bottom: 60px;
-            right: 24px;
+            top: 24px;
+            right: 16px;
+            background: #f1f3f4;
+            border: none;
+            border-radius: 50%;
+            width: 32px;
+            height: 32px;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            color: var(--text-gray);
+        }
+
+        hr {
+            border: 0;
+            height: 1px;
+            background: #f1f3f4;
+            margin: 0;
+        }
+
+        /* ----- Empty State (Bottom) ----- */
+        .empty-state {
+            padding: 12px 16px;
+            display: flex;
+            flex-direction: column;
+            flex: 1;
+        }
+
+        .feedback-link {
+            text-align: right;
+            font-size: 12px;
+            color: var(--text-light-gray);
+            text-decoration: underline;
+            font-style: italic;
+            margin-bottom: 40px;
+        }
+
+        .history-saved {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+        }
+
+        .circle-action {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 12px;
+            cursor: pointer;
+        }
+
+        .circle-icon {
+            width: 72px;
+            height: 72px;
+            border: 1px solid var(--border-color);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-gray);
+        }
+
+        .circle-icon .material-symbols-outlined {
+            font-size: 32px;
+        }
+
+        .circle-action span {
+            font-size: 12px;
+            color: var(--text-gray);
+        }
+
+        /* ----- Translation Result State ----- */
+        .translation-state {
+            display: none;
+            flex-direction: column;
+            flex: 1;
+        }
+
+        .output-area {
+            background-color: var(--text-blue);
+            color: white;
+            padding: 24px 16px;
+            flex: 1;
+        }
+
+        .output-text {
+            font-size: 28px;
+            line-height: 1.4;
+            word-break: break-all;
+            white-space: pre-wrap;
+            margin-bottom: 24px;
+        }
+
+        .output-toolbar {
+            display: flex;
+            gap: 16px;
+        }
+
+        .output-toolbar .icon-btn {
+            color: white;
+            width: 40px;
+            height: 40px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 50%;
+        }
+
+        /* コピー通知 */
+        .toast {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
             background: #323232;
             color: white;
-            padding: 6px 12px;
-            border-radius: 4px;
-            font-size: 12px;
+            padding: 12px 24px;
+            border-radius: 8px;
+            font-size: 14px;
             opacity: 0;
-            transition: opacity 0.2s;
             pointer-events: none;
+            transition: opacity 0.3s;
+            z-index: 1000;
         }
-
-        .tooltip.show {
+        .toast.show {
             opacity: 1;
-        }
-
-        /* レスポンシブ対応 */
-        @media (max-width: 768px) {
-            .text-areas {
-                flex-direction: column;
-            }
-            .input-area {
-                border-right: none;
-                border-bottom: 1px solid var(--border-color);
-                min-height: 200px;
-            }
-            .output-area {
-                min-height: 200px;
-            }
-            .lang-tab.target {
-                margin-left: 0;
-            }
-            .language-bar {
-                justify-content: space-between;
-            }
         }
     </style>
 </head>
 <body>
 
+<div class="app-container">
     <header>
-        <div class="header-logo">
-            <span class="material-symbols-outlined">translate</span>
-            Kocho <strong>翻訳</strong>
+        <div class="header-left">
+            <button class="icon-btn"><span class="material-symbols-outlined">menu</span></button>
+            <span class="title">翻訳</span>
+        </div>
+        <div class="header-right">
+            <button class="icon-btn"><span class="material-symbols-outlined">settings</span></button>
+            <button class="login-btn">ログイン</button>
         </div>
     </header>
 
-    <main>
-        <div class="translate-container">
-            <div class="language-bar">
-                <div class="lang-tab">日本語</div>
-                <span class="material-symbols-outlined swap-icon" title="言語を入れ替える (ダミー)">swap_horiz</span>
-                <div class="lang-tab target">校長語</div>
+    <div class="tabs">
+        <button class="tab active">
+            <span class="material-symbols-outlined">translate</span>テキスト
+        </button>
+        <button class="tab">
+            <span class="material-symbols-outlined">image</span>画像
+        </button>
+        <button class="tab">
+            <span class="material-symbols-outlined">web</span>ウェブサイト
+        </button>
+    </div>
+
+    <div class="lang-bar">
+        <div class="lang-name">日本語</div>
+        <span class="material-symbols-outlined lang-swap">swap_horiz</span>
+        <div class="lang-name">校長語</div>
+    </div>
+
+    <div class="input-area">
+        <textarea id="sourceText" placeholder="テキストを入力" rows="1"></textarea>
+        <button class="clear-btn" id="clearBtn"><span class="material-symbols-outlined" style="font-size: 18px;">close</span></button>
+        <div class="input-toolbar">
+            <button class="icon-btn"><span class="material-symbols-outlined">mic</span></button>
+        </div>
+    </div>
+
+    <hr>
+
+    <div class="empty-state" id="emptyState">
+        <div class="feedback-link">フィードバックを送信</div>
+        <div class="history-saved">
+            <div class="circle-action">
+                <div class="circle-icon"><span class="material-symbols-outlined">history</span></div>
+                <span>履歴</span>
             </div>
-
-            <div class="text-areas">
-                <!-- 入力エリア -->
-                <div class="input-area">
-                    <textarea id="sourceText" placeholder="テキストを入力"></textarea>
-                    <div class="action-footer">
-                        <button class="icon-btn" id="clearBtn" title="テキストをクリア">
-                            <span class="material-symbols-outlined">close</span>
-                        </button>
-                    </div>
-                </div>
-
-                <!-- 出力エリア -->
-                <div class="output-area">
-                    <div id="targetText" class="translated-text"><span class="empty-placeholder">翻訳</span></div>
-                    
-                    <div class="action-footer">
-                        <button class="icon-btn" id="copyBtn" title="翻訳をコピー">
-                            <span class="material-symbols-outlined">content_copy</span>
-                        </button>
-                    </div>
-                    <div id="copyTooltip" class="tooltip">クリップボードにコピーしました</div>
-                </div>
+            <div class="circle-action">
+                <div class="circle-icon"><span class="material-symbols-outlined">star</span></div>
+                <span>保存済み</span>
             </div>
         </div>
-    </main>
+    </div>
 
-    <script>
-        const sourceText = document.getElementById('sourceText');
-        const targetText = document.getElementById('targetText');
-        const clearBtn = document.getElementById('clearBtn');
-        const copyBtn = document.getElementById('copyBtn');
-        const copyTooltip = document.getElementById('copyTooltip');
+    <div class="translation-state" id="translationState">
+        <div class="output-area">
+            <div class="output-text" id="targetText"></div>
+            <div class="output-toolbar">
+                <button class="icon-btn" id="copyBtn"><span class="material-symbols-outlined">content_copy</span></button>
+                <button class="icon-btn"><span class="material-symbols-outlined">volume_up</span></button>
+            </div>
+        </div>
+    </div>
+</div>
 
-        const words = ['ｺﾁｮ', 'ｷｮﾄ'];
-        let typingTimer;
-        const doneTypingInterval = 300; // 本家っぽく少し遅延させる
+<div id="toast" class="toast">翻訳をコピーしました</div>
 
-        // 翻訳（文字化け）ロジック
-        function translateToKocho(text) {
-            if (!text.trim()) return '';
+<script>
+    const sourceText = document.getElementById('sourceText');
+    const targetText = document.getElementById('targetText');
+    const clearBtn = document.getElementById('clearBtn');
+    const emptyState = document.getElementById('emptyState');
+    const translationState = document.getElementById('translationState');
+    const copyBtn = document.getElementById('copyBtn');
+    const toast = document.getElementById('toast');
 
-            const rate = 0.45; // 置換確率（45%）
-            let result = '';
-            let i = 0;
+    const words = ['ｺﾁｮ', 'ｷｮﾄ'];
+    let typingTimer;
 
-            while (i < text.length) {
-                if (text[i] === '\n' || text[i] === '\r' || text[i] === ' ' || text[i] === '　') {
-                    result += text[i];
-                    i++;
-                    continue;
-                }
+    // 校長語への翻訳ロジック
+    function translateToKocho(text) {
+        if (!text.trim()) return '';
+        const rate = 0.45; 
+        let result = '';
+        let i = 0;
 
-                if (Math.random() < rate) {
-                    const randomWord = words[Math.floor(Math.random() * words.length)];
-                    result += randomWord;
-                    const skipLen = Math.floor(Math.random() * 3) + 1; // 1〜3文字削る
-                    i += skipLen;
-                } else {
-                    result += text[i];
-                    i++;
-                }
+        while (i < text.length) {
+            if (text[i] === '\n' || text[i] === ' ' || text[i] === '　') {
+                result += text[i];
+                i++;
+                continue;
             }
-            return result;
+            if (Math.random() < rate) {
+                result += words[Math.floor(Math.random() * words.length)];
+                i += Math.floor(Math.random() * 3) + 1; 
+            } else {
+                result += text[i];
+                i++;
+            }
+        }
+        return result;
+    }
+
+    // テキストエリアの自動リサイズ
+    function autoResize() {
+        sourceText.style.height = 'auto';
+        sourceText.style.height = sourceText.scrollHeight + 'px';
+    }
+
+    // 入力イベント
+    sourceText.addEventListener('input', () => {
+        autoResize();
+        clearTimeout(typingTimer);
+        const val = sourceText.value;
+
+        if (val.length === 0) {
+            clearBtn.style.display = 'none';
+            emptyState.style.display = 'flex';
+            translationState.style.display = 'none';
+            return;
         }
 
-        // 入力時の処理
-        sourceText.addEventListener('input', () => {
-            clearTimeout(typingTimer);
-            if (sourceText.value.length === 0) {
-                targetText.innerHTML = '<span class="empty-placeholder">翻訳</span>';
-                clearBtn.style.display = 'none';
-                return;
-            }
-            
-            clearBtn.style.display = 'flex';
-            
-            // 本家の「翻訳中...」のラグを再現
-            typingTimer = setTimeout(() => {
-                const translated = translateToKocho(sourceText.value);
-                targetText.textContent = translated;
-            }, doneTypingInterval);
-        });
+        clearBtn.style.display = 'flex';
+        emptyState.style.display = 'none';
+        translationState.style.display = 'flex';
 
-        // 初期表示設定
+        // タイピング完了から少し遅れて翻訳を実行
+        typingTimer = setTimeout(() => {
+            targetText.textContent = translateToKocho(val);
+        }, 300);
+    });
+
+    // クリアボタン
+    clearBtn.addEventListener('click', () => {
+        sourceText.value = '';
+        autoResize();
         clearBtn.style.display = 'none';
+        emptyState.style.display = 'flex';
+        translationState.style.display = 'none';
+        sourceText.focus();
+    });
 
-        // クリアボタン
-        clearBtn.addEventListener('click', () => {
-            sourceText.value = '';
-            targetText.innerHTML = '<span class="empty-placeholder">翻訳</span>';
-            clearBtn.style.display = 'none';
-            sourceText.focus();
+    // コピーボタン
+    copyBtn.addEventListener('click', () => {
+        const textToCopy = targetText.textContent;
+        if (!textToCopy) return;
+
+        navigator.clipboard.writeText(textToCopy).then(() => {
+            toast.classList.add('show');
+            setTimeout(() => {
+                toast.classList.remove('show');
+            }, 2000);
         });
+    });
+</script>
 
-        // コピーボタン
-        copyBtn.addEventListener('click', () => {
-            const textToCopy = targetText.textContent;
-            if (!textToCopy || textToCopy === '翻訳') return;
-
-            navigator.clipboard.writeText(textToCopy).then(() => {
-                copyBtn.classList.add('active');
-                copyTooltip.classList.add('show');
-                
-                setTimeout(() => {
-                    copyBtn.classList.remove('active');
-                    copyTooltip.classList.remove('show');
-                }, 2000);
-            });
-        });
-    </script>
 </body>
 </html>
